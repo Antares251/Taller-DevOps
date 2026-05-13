@@ -1,0 +1,41 @@
+services:
+
+  app:
+    build: .
+    container_name: Taller-DevOps
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: DB
+      DB_USER: taller
+      DB_PASSWORD: secret
+      BD_DATABASE: tallerbd
+      PORT: 3000
+    depends_on:
+      db:
+        condition: service_healthy
+
+    restart: unless-stopped 
+
+  db:
+    image: mysql:8.0
+    container_name: taller-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootsecret
+      MYSQL_DATABASE: tallerbd
+      MYSQL_USER: taller
+      MYSQL_PASSWORD: secret
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-utaller", "-psecret"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  db_data:  

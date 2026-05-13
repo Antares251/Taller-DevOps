@@ -1,0 +1,24 @@
+{
+    "name": "Taller-DevOps",
+    "version": "1.0.0",
+    "description": "Proyecto del Taller de DevOps",
+    "main": "src/index.js",
+
+
+    "scripts": {
+        "start": "node src/index.js",
+        "dev" : "nodemon src/index.js",
+        "test": "jest --ForceExit"
+    },
+
+    "dependencies": {
+        "express": "^4.18.2",
+        "mysql2": "^3.6.0"
+    },
+
+    "devDependencies": {
+        "jest": "^29.7.0",
+        "nodemon": "^3.0.1",
+        "supertest": "^6.3.3"
+    }
+}
